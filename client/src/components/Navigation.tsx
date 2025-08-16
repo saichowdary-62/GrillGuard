@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import logoImage from "@assets/rrv_1755316095043.jpg";
 
 const Navigation = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -22,24 +23,6 @@ const Navigation = () => {
     }
   };
 
-  const logoSvg = `data:image/svg+xml,${encodeURIComponent(`
-    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 80'>
-      <defs>
-        <linearGradient id='grad1' x1='0%' y1='0%' x2='100%' y2='0%'>
-          <stop offset='0%' style='stop-color:#FF5722;stop-opacity:1' />
-          <stop offset='100%' style='stop-color:#E65100;stop-opacity:1' />
-        </linearGradient>
-      </defs>
-      <g transform='translate(10,15)'>
-        <path d='M0,5 L20,0 L40,5 L40,15 L20,20 L0,15 Z' fill='url(#grad1)' opacity='0.9'/>
-        <path d='M0,15 L20,10 L40,15 L40,25 L20,30 L0,25 Z' fill='url(#grad1)' opacity='0.7'/>
-        <path d='M0,25 L20,20 L40,25 L40,35 L20,40 L0,35 Z' fill='url(#grad1)' opacity='0.5'/>
-      </g>
-      <text x='55' y='30' font-family='Poppins' font-size='16' font-weight='700' fill='#333'>RRV</text>
-      <text x='55' y='45' font-family='Roboto' font-size='8' fill='#9E9E9E'>INVISIBLE GRILLS</text>
-    </svg>
-  `)}`;
-
   return (
     <motion.nav
       initial={{ y: -100 }}
@@ -60,9 +43,9 @@ const Navigation = () => {
             data-testid="logo"
           >
             <img
-              src={logoSvg}
+              src={logoImage}
               alt="RRV Logo"
-              className="h-10 w-auto"
+              className="h-12 w-auto rounded-md"
             />
           </motion.div>
 

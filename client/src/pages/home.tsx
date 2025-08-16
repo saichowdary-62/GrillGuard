@@ -8,6 +8,7 @@ import BenefitsSection from "@/components/BenefitsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
+import WhatsAppPopup from "@/components/WhatsAppPopup";
 
 const Home = () => {
   return (
@@ -29,6 +30,7 @@ const Home = () => {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <WhatsAppPopup />
     </motion.div>
   );
 };

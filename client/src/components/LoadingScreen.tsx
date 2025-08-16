@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import logoImage from "@assets/rrv_1755316095043.jpg";
 
 const LoadingScreen = () => {
   const [isVisible, setIsVisible] = useState(true);
@@ -34,26 +35,10 @@ const LoadingScreen = () => {
         }}
         className="flex flex-col items-center"
       >
-        <img 
-          src={`data:image/svg+xml,${encodeURIComponent(`
-            <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 120'>
-              <defs>
-                <linearGradient id='grad1' x1='0%' y1='0%' x2='100%' y2='0%'>
-                  <stop offset='0%' style='stop-color:#FF5722;stop-opacity:1' />
-                  <stop offset='100%' style='stop-color:#E65100;stop-opacity:1' />
-                </linearGradient>
-              </defs>
-              <g transform='translate(20,20)'>
-                <path d='M0,10 L40,0 L80,10 L80,30 L40,40 L0,30 Z' fill='url(#grad1)' opacity='0.9'/>
-                <path d='M0,25 L40,15 L80,25 L80,45 L40,55 L0,45 Z' fill='url(#grad1)' opacity='0.7'/>
-                <path d='M0,40 L40,30 L80,40 L80,60 L40,70 L0,60 Z' fill='url(#grad1)' opacity='0.5'/>
-              </g>
-              <text x='100' y='45' font-family='Poppins' font-size='32' font-weight='700' fill='white'>RRV</text>
-              <text x='100' y='70' font-family='Roboto' font-size='12' fill='#9E9E9E'>INVISIBLE GRILLS</text>
-            </svg>
-          `)}`}
+        <img
+          src={logoImage}
           alt="RRV Logo"
-          className="w-48 h-32"
+          className="w-48 h-48 object-contain rounded-2xl"
         />
       </motion.div>
     </motion.div>
