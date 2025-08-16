@@ -122,24 +122,33 @@ const Navigation = () => {
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
+            initial={{ x: "100%", opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: "100%", opacity: 0 }}
             transition={{ type: "spring", damping: 20, stiffness: 100 }}
-            className="md:hidden absolute top-16 right-0 w-full bg-white shadow-lg"
+            className="md:hidden absolute top-16 right-0 w-full bg-white shadow-lg border-t border-gray-100"
             data-testid="mobile-menu"
           >
-            <div className="px-2 pt-2 pb-3 space-y-1">
+            <motion.div 
+              initial={{ y: -20 }}
+              animate={{ y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="px-2 pt-2 pb-3 space-y-1"
+            >
               {[
                 { name: "Home", id: "hero" },
                 { name: "About", id: "about" },
                 { name: "Gallery", id: "gallery" },
                 { name: "Benefits", id: "benefits" },
-              ].map((item) => (
+              ].map((item, index) => (
                 <motion.button
                   key={item.id}
-                  whileHover={{ x: 10 }}
-                  className="block w-full text-left px-3 py-2 text-gray-700 hover:text-primary transition-colors duration-300 font-medium font-poppins"
+                  initial={{ x: 20, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: index * 0.1 + 0.2 }}
+                  whileHover={{ x: 10, backgroundColor: "rgba(255, 87, 34, 0.05)" }}
+                  whileTap={{ scale: 0.98 }}
+                  className="block w-full text-left px-3 py-3 text-gray-700 hover:text-primary transition-all duration-300 font-medium font-poppins rounded-lg mx-1"
                   onClick={() => scrollToSection(item.id)}
                   data-testid={`mobile-nav-${item.id}`}
                 >
@@ -147,15 +156,18 @@ const Navigation = () => {
                 </motion.button>
               ))}
               <motion.button
-                whileHover={{ scale: 1.02 }}
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.6 }}
+                whileHover={{ scale: 1.02, boxShadow: "0 4px 12px rgba(255, 87, 34, 0.3)" }}
                 whileTap={{ scale: 0.98 }}
-                className="block w-full bg-primary text-white rounded-lg mx-3 py-2 text-center font-medium font-poppins hover:bg-secondary transition-all duration-300"
+                className="block w-full bg-gradient-to-r from-primary to-secondary text-white rounded-lg mx-3 py-3 text-center font-medium font-poppins hover:from-secondary hover:to-primary transition-all duration-300 mt-4 shadow-md"
                 onClick={() => scrollToSection("contact")}
                 data-testid="mobile-nav-contact"
               >
-                Contact
+                Contact Us
               </motion.button>
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
