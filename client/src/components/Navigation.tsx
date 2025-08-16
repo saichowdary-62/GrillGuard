@@ -78,7 +78,7 @@ const Navigation = () => {
                 <motion.button
                   key={item.id}
                   whileHover={{ y: -2 }}
-                  className="text-gray-700 hover:text-primary transition-colors duration-300 font-medium"
+                  className="text-gray-700 hover:text-primary transition-colors duration-300 font-medium font-poppins"
                   onClick={() => scrollToSection(item.id)}
                   data-testid={`nav-${item.id}`}
                 >
@@ -88,7 +88,7 @@ const Navigation = () => {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="bg-primary text-white px-6 py-2 rounded-full hover:bg-secondary transition-all duration-300 font-medium"
+                className="bg-primary text-white px-6 py-2 rounded-full hover:bg-secondary transition-all duration-300 font-medium font-poppins"
                 onClick={() => scrollToSection("contact")}
                 data-testid="nav-contact"
               >
@@ -151,7 +151,7 @@ const Navigation = () => {
                 <motion.button
                   key={item.id}
                   whileHover={{ x: 10 }}
-                  className="block w-full text-left px-3 py-2 text-gray-700 hover:text-primary transition-colors duration-300 font-medium"
+                  className="block w-full text-left px-3 py-2 text-gray-700 hover:text-primary transition-colors duration-300 font-medium font-poppins"
                   onClick={() => scrollToSection(item.id)}
                   data-testid={`mobile-nav-${item.id}`}
                 >
@@ -161,7 +161,7 @@ const Navigation = () => {
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="block w-full bg-primary text-white rounded-lg mx-3 py-2 text-center font-medium hover:bg-secondary transition-all duration-300"
+                className="block w-full bg-primary text-white rounded-lg mx-3 py-2 text-center font-medium font-poppins hover:bg-secondary transition-all duration-300"
                 onClick={() => scrollToSection("contact")}
                 data-testid="mobile-nav-contact"
               >
