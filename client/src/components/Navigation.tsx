@@ -38,7 +38,7 @@ const Navigation = () => {
           <motion.div
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="flex items-center cursor-pointer"
+            className="flex items-center cursor-pointer space-x-3"
             onClick={() => scrollToSection("hero")}
             data-testid="logo"
           >
@@ -47,6 +47,11 @@ const Navigation = () => {
               alt="RRV Logo"
               className="h-12 w-auto rounded-md"
             />
+            <div className="hidden sm:block">
+              <h1 className="text-xl font-bold text-charcoal font-poppins leading-tight">
+                RRV Invisible Grills
+              </h1>
+            </div>
           </motion.div>
 
           {/* Desktop Menu */}
